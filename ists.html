@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About College</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Initial hidden sticky title */
+  #stickyTitle {
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-in-out;
+    pointer-events: none;
+  }
+  .show-title {
+    transform: translateY(0);
+  }
+  /* Header hide effect */
+  #topHeader {
+    transition: transform 0.3s ease-in-out;
+  }
+  .hide-header {
+    transform: translateY(-100%);
+  }
+ 
+    /* --------------- MARQUEE ANIMATION ---------------- */
+@keyframes marqueeContinuous {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;      /* 🔑 THIS FIXES CLIPPING */
+  width: max-content;
+  animation: marqueeContinuous 18s linear infinite;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  margin-right: 4rem;
+  color: white;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.6;         /* 🔑 IMPORTANT for emoji & text */
+}
+
+
+/* Mobile */
+@media (max-width: 640px) {
+  .marquee-item {
+    font-size: 0.75rem;
+    margin-right: 2rem;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .marquee-item {
+    font-size: 0.875rem;
+    margin-right: 3rem;
+  }
+}
+
+ 
+
+ 
+ 
+</style>
+</head>
+<body class="bg-gray-50">
+
+
+<!-- Top Header -->
+<header id="topHeader"
+  class="sticky top-0 bg-white shadow-md py-4 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+    <img src="images/logo.png" alt="Logo" class="h-12">
+
+    <h1 class="text-lg md:text-2xl font-bold text-pink-900 text-center flex-1 mx-4">
+      3rd ICAEM 2026
+    </h1>
+
+    <a href="index.html"
+       class="text-pink-600 font-semibold text-lg hover:text-pink-700 hover:underline">
+      Home
+    </a>
+  </div>
+</header>
+
+
+<!-- Sticky Conference Title (appears on scroll) -->
+<div id="stickyTitle"
+  class="fixed top-0 left-0 right-0 bg-pink-600 text-white text-center py-3
+         text-base md:text-lg font-semibold shadow-lg z-40 hidden">
+  3rd International Conference on Advances in Engineering and Medical Sciences 2026
+</div>
+
+<!-- Marquee Below Header -->
+<div class="bg-blue-600 sticky top-20 z-40 min-h-[3.5rem] px-4 flex items-center">
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span class="marquee-item">
+        🔔 All Registered papers of ICAEM 2026 will be published in
+        Scopus Journal • Scopus Book Chapter • Web of Science • SCI • ESCIE • UGC •
+        Annexure 1 & 2 (Based on author willingness)
+      </span>
+
+      <span class="marquee-item">
+        🔔 All Registered papers of ICAEM 2026 will be published in
+        Scopus Journal • Scopus Book Chapter • Web of Science • SCI • ESCIE • UGC •
+        Annexure 1 & 2 (Based on author willingness)
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<!-- Content -->
+<!-- Section 1: Text + Image Side by Side -->
+<section class="max-w-6xl mx-auto px-6 pt-20 pb-0">
+  <div class="flex flex-col md:flex-row items-start gap-8">
+    <!-- Content / Text -->
+    <div class="md:w-1/2">
+      <h2 class="text-3xl font-bold mb-6 text-gray-800">About <span>ISTS</span></h2>
+      <p class="text-gray-700 leading-relaxed mb-4 text-justify">
+             International School of Technology and Sciences for Women (ISTS) is a premier institution pioneering the cause of providing technologically oriented education in Andhra Pradesh, with an inspiration to contribute its mite, in its small way to the concept called - Brand India. The idea basically is an attempt to transform the young rural women into highly competent and technically sound talented professionals - arm her with latest skills and knowledge, improve her efficiency, increase her productivity, fine tune her personality, unleash the true potential in her, and turn her into Global technological woman. A decade’s long journey of academic excellence of ISTS, has been awarded with the prestigious A+ grade by the National Assessment and Accreditation Council (NAAC).
+             With a Cumulative Grade Point Average (CGPA) of 3.37 on a 4-point scale, ISTS has joined the elite list of colleges to be accredited with an A+ grade by NAAC in its very first cycle.    </p>
+
+      </p>
+    </div>
+
+    <!-- Image -->
+    <div class="md:w-1/2 md:mt-12 relative overflow-hidden rounded-lg shadow-md">
+  <!-- Slider images -->
+  <div class="slider-images flex transition-transform duration-500">
+    <img src="images/col.webp" alt="College Image 1" class="w-full flex-shrink-0">
+    <img src="images/im1.jpg" alt="College Image 2" class="w-full flex-shrink-0">
+    <img src="images/im3.jpg" alt="College Image 3" class="w-full flex-shrink-0">
+  </div>
+
+  <!-- Navigation buttons -->
+  <button id="prev" class="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white bg-opacity-70 p-2 rounded-full shadow-md">‹</button>
+  <button id="next" class="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white bg-opacity-70 p-2 rounded-full shadow-md">›</button>
+</div>
+
+
+  </div>
+</section>
+
+<!-- Section 2: Full-width text starting immediately after Section 1 -->
+<section class="max-w-6xl mx-auto px-6 mt-6 sm:mt-0 pt-0 pb-0">
+  <div class="w-full">
+    <p class="text-gray-700 leading-relaxed mb-4 text-justify">
+      The Institution has been conferred with autonomous status by UGC for ten years. UG courses B.Tech in Computer Science and Engineering , Artificial Intelligence , Artificial Intelligence and Machine Learning, Data Science , Electronics and Communication Engineering, VLSI Design and Advanced Communication Technology are offered. Also PG courses MBA, MCA, M.Tech in Computer Science and Engineering, Software Engineering ,Artificial Intelligence, Embedded Systems , Advancved Communication Technology and VLSI are also offered. The total annual intake is 1560. The Institute has introduced many effective features in its pedagogy and initiatives like: Community Development Projects, Personality Development Program, Industry Expert Lectures, Entrepreneurial Excellence Development, On-the-Job training in industry etc. We emphasize on delivering not just the curriculum content but also enriching the learning experience of students by incorporating several “beyond-curriculum” activities like: expert talks from industry, industrial visit to pharmaceutical manufacturing plants and analytical laboratories to provide a real-time, hands-on experience of the way these functions of the pharma industry. Placements are a key benchmark of any Institute and ISTS has a dedicated team that ensures placement of not just its own students but students from different regions of India by organizing a Job Fest every year. 
+    </p>
+      <!-- Read More Button -->
+    <a href="https://ists.ac.in/about-us/" 
+       class="inline-block mt-4 px-6 py-3 bg-pink-600 text-white font-semibold rounded-lg shadow hover:bg-pink-700 transition">
+       Read More
+    </a>
+</div>
+</section>
+
+
+</section>
+
+<script>
+/* ===== Sticky Title Fix ===== */
+const header = document.getElementById('topHeader');
+const stickyTitle = document.getElementById('stickyTitle');
+
+function handleStickyTitle() {
+  if (!header || !stickyTitle) return;
+
+  if (window.scrollY > header.offsetHeight) {
+    stickyTitle.classList.remove('hidden');
+  } else {
+    stickyTitle.classList.add('hidden');
+  }
+}
+
+window.addEventListener('scroll', handleStickyTitle);
+window.addEventListener('load', handleStickyTitle);
+
+
+/* ===== DOM READY ===== */
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ===== Mobile Hamburger ===== */
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", function () {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    // Close menu after clicking any link
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+      });
+    });
+  }
+
+  /* ===== Image Slider ===== */
+  const slider = document.querySelector('.slider-images');
+  const images = document.querySelectorAll('.slider-images img');
+  const nextBtn = document.getElementById('next');
+  const prevBtn = document.getElementById('prev');
+
+  let index = 0;
+
+  const showSlide = (i) => {
+    if (slider) {
+      slider.style.transform = `translateX(-${i * 100}%)`;
+    }
+  };
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      index = (index + 1) % images.length;
+      showSlide(index);
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      index = (index - 1 + images.length) % images.length;
+      showSlide(index);
+    });
+  }
+
+  if (images.length > 0) {
+    setInterval(() => {
+      index = (index + 1) % images.length;
+      showSlide(index);
+    }, 5000);
+  }
+
+});
+</script>
+
+<script>
+/* ===== Scroll Reset ===== */
+window.addEventListener("load", function () {
+  window.scrollTo(0, 0);
+});
+window.history.scrollRestoration = "manual";
+</script>

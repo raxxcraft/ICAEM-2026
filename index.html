@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICAEM 2026</title>
+<link href="https://cdn.tailwindcss.com" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="style.css">
+        <!-- Font Awesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    integrity="sha512-papqbtE0sL6hNf5nZsY...=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <!-- FontAwesome CDN for social icons -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* Small custom CSS for rotated coffee bar text and precise dot positions */
+    .coffee-bar {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 6px;
+    }
+    /* make sure the timeline line is centered in its column */
+    .timeline-line { width: 2px; background: #e6e6e6; }
+    /* timeline dot sizes */
+    .dot { width: 14px; height: 14px; border-radius: 9999px; }
+    /* subtle card shadow like screenshot */
+    .card-shadow { box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    /* speaker badge */
+    .speaker-badge { border-radius: 4px 4px 0 0; padding: 8px 18px; font-weight:600; }
+
+     /* Optional: smooth hover for arrows */
+    .arrow:hover {
+      color: #ec4899; /* pink on hover */
+    }
+
+    
+/* --------------- MARQUEE ANIMATION ---------------- */
+@keyframes marqueeContinuous {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeContinuous 18s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-item {
+  flex-shrink: 0;        /* 🔑 prevents shrinking on mobile */
+  margin-right: 4rem;   /* space between repeats */
+  color: white;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .marquee-item {
+    font-size: 0.75rem;
+    margin-right: 2rem;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .marquee-item {
+    font-size: 0.875rem;
+    margin-right: 3rem;
+  }
+}
+
+/* spinner*/
+  /* Full-page overlay */
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.7); /* semi-transparent white */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Spinner */
+.spinner {
+  border: 6px solid rgba(0,0,0,0.1);
+  border-left-color: #4f46e5; /* Indigo color */
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+  </style>
+</head>
+<body>
+   <!--alert box-->
+<div id="alertBox" class="hidden fixed top-5 right-5 bg-black text-white px-6 py-3 rounded-lg shadow-lg z-50"></div>
+
+   <!-- Top Bar -->
+<!-- Top Bar -->
+<div class="w-full bg-pink-600 text-white text-sm px-4 py-2 flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-1 md:space-y-0 sticky top-0 z-50">
+    <span>📍 Rajamahendravaram, Andhra Pradesh, India</span>
+    <div class="flex flex-col md:flex-row md:space-x-6">
+        <span>📞 +91 73974 66539</span>
+        <span>✉ icaemconference@gmail.com</span>
+    </div>
+</div>
+
+
+<!-- Navbar -->
+
+<!-- Header / Navbar -->
+<header class="w-full bg-white shadow-md sticky top-0 z-50">
+ <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4 pl-2 -pr-20">
+
+
+
+    <!-- Logo -->
+<a href="index.html" class="flex items-center space-x-2 ml-2 md:-ml-10">
+  <img src="images/logo.png" class="h-10 w-auto" alt="Logo">
+  <span class="text-xl font-bold text-gray-900">2026</span>
+</a>
+
+
+
+    <!-- Desktop Navigation -->
+   <nav class="hidden md:block ml-20">
+
+  <ul class="flex items-center gap-4 text-gray-800 font-medium text-xs lg:text-sm whitespace-nowrap">
+
+        <li><a href="#about_icaem" class="hover:text-pink-500">ABOUT ICAEM</a></li>
+         <li><a href="#callforpapers" class="hover:text-pink-500">CALL FOR PAPERS</a></li>
+        <li><a href="#speakers" class="hover:text-pink-500">SPEAKERS & COMMITTEE</a></li>
+        <li><a href="ists.html" class="hover:text-pink-500">ABOUT ISTS</a></li>
+
+        <li>
+  <a href="papersubmission.html"
+     class="hover:text-pink-500 tracking-tight">
+    PAPER SUBMISSION & REGISTRATION
+  </a>
+</li>
+
+                <li class="relative group">
+  <a href="#" class="hover:text-pink-500 flex items-center gap-1">
+    JOURNAL PUBLICATION
+    <svg class="w-3 h-3 mt-0.5 group-hover:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+    </svg>
+  </a>
+
+  <!-- Dropdown -->
+  <ul class="absolute left-0 mt-2 w-56 bg-white shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+    <li>
+      <a href="#journal" class="block px-4 py-2 hover:bg-pink-50 hover:text-pink-600">
+        Journal List
+      </a>
+    </li>
+    <li>
+      <a href="#journal" class="block px-4 py-2 hover:bg-pink-50 hover:text-pink-600">
+       Previous Year Publication 
+      </a>
+    </li>
+    
+  </ul>
+</li>
+        <li><a href="#faq" class="hover:text-pink-500">FAQ</a></li>
+        <li><a href="#contact" class="hover:text-pink-500">Contact</a></li>
+
+      </ul>
+    </nav>
+    
+  
+
+
+
+  <!-- Mobile Navigation (Only on mobile) -->
+ <!-- Hamburger Button (Mobile Only) -->
+<!-- Hamburger Button (Only on mobile) -->
+    <button id="menuBtn" class="md:hidden text-3xl text-pink-600 focus:outline-none">
+  ☰
+</button>
+
+  </div>
+
+
+  <!-- Mobile Navigation (Only on mobile) -->
+    <nav id="mobileMenu"class="hidden md:hidden bg-white shadow-md fixed top-[72px] left-0 w-full z-[70]">
+ 
+    <ul class="flex flex-col items-center text-gray-800 text-lg text-base">
+
+      <li><a href="#about_icaem" class="block w-full text-center px-6 py-3 hover:bg-pink-100">ABOUT ICAEM</a></li>
+      <li><a href="#callforpapers" class="block w-full text-center px-6 py-3 hover:bg-pink-100">CALL FOR PAPERS</a></li>
+      <li><a href="#speakers" class="block w-full text-center px-6 py-3 hover:bg-pink-100">SPEAKERS & COMMITTEE</a></li>
+      <li><a href="ists.html" class="block w-full text-center px-6 py-3 hover:bg-pink-100">ABOUT ISTS</a></li>
+<li class="w-full items-center">
+  <button id="journalBtn" class="w-full text-left px-6 py-3 hover:bg-pink-100 flex items-center justify-center">
+    JOURNAL PUBLICATION
+    <svg id="journalArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <ul id="journalDropdown" class="hidden bg-pink-50 w-full shadow-md flex flex-col items-center">
+    <li><a href="#journal" class="block px-6 py-2 hover:bg-pink-100 justify-center">JOURNAL LIST</a></li>
+    <li><a href="#journal" class="block px-6 py-2 hover:bg-pink-100 justify-center">PREVIOUS YEAR PUBLICATION</a></li>
+  </ul>
+</li>
+
+
+
+
+      <li><a href="papersubmission.html" class="block w-full text-center px-6 py-3 hover:bg-pink-100">PAPER SUBMISSION AND REGISTRATION</a></li>
+      <li><a href="#faq" class="block w-full text-center px-6 py-3 hover:bg-pink-100">FAQ</a></li>
+      <li><a href="#contact" class="block w-full text-center px-6 py-3 hover:bg-pink-100">CONTACT</a></li>
+
+    </ul>
+  </nav>
+
+</header>
+<div class="overflow-hidden bg-blue-600 py-2">
+  <div class="marquee-track">
+    <span class="marquee-item">
+      🔔 All Registered papers of ICAEM 2026 will be published in
+      Scopus Journal • Scopus Book Chapter • Web of Science • SCI • ESCIE • UGC •
+      Annexure 1 & 2 (Based on author willingness)
+    </span>
+
+    <span class="marquee-item">
+      🔔 All Registered papers of ICAEM 2026 will be published in
+      Scopus Journal • Scopus Book Chapter • Web of Science • SCI • ESCIE • UGC •
+      Annexure 1 & 2 (Based on author willingness)
+    </span>
+  </div>
+</div>
+
+
+
+
+
+    <!-- Hero Section -->
+<section class="relative flex flex-col items-center justify-center text-center h-screen sm:h-[90vh] bg-cover bg-center bg-no-repeat text-white" 
+         style="background-image: url('images/bg-2.jpg');">
+
+  <!-- Overlay for readability -->
+  <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+  <!-- Left arrow -->
+  <!-- <div class="arrow absolute top-1/2 left-2 sm:left-4 transform -translate-y-1/2 text-2xl sm:text-3xl cursor-pointer z-10">
+    <i class="fas fa-chevron-left"></i>
+  </div> -->
+
+  <!-- Hero content -->
+  <div class="max-w-6xl mx-auto px-5 z-10">
+   <h1 class="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-bold leading-snug sm:leading-tight mb-4 sm:mb-6">
+  3rd International Conference on<br class="block sm:hidden">
+  Advances in Engineering and Medical Sciences 2026
+</h1>
+
+
+    <p class="text-2xl sm:text-sm md:text-base mb-2 sm:mb-4">
+      Organised by<br>
+      <strong class="mt-6 block text-2xl">INTERNATIONAL SCHOOL OF TECHNOLOGY & SCIENCES, INDIA</strong>
+     
+    </p>
+
+    <p class="text-xs sm:text-sm text-pink md:text-base mb-4 sm:mb-6">
+     <span class="text-pink-500 text-2xl font-bold"> Collaboration with</span><br>
+      <strong class="mt-4 block text-2xl">Samarkand State University, Uzbekistan</strong><br>
+      and<br>
+      <strong class="mt-6 block text-2xl">University of Technology and Applied Sciences, Ibri, Sultanate of Oman</strong>
+    </p>
+     <p class="text-2xl sm:text-sm md:text-base mb-2 sm:mb-4">17th - 18th April, 2026</p>
+ 
+    <div>
+    <button type="button" class="openModal bg-pink-500 text-white px-6 py-3 sm:px-8 sm:py-4 rounded-lg inline-block hover:bg-pink-600 transition">
+  Register Now
+</button>
+
+    </div>
+  </div>
+
+  <!-- Right arrow -->
+  <!-- <div class="arrow absolute top-1/2 right-2 sm:right-4 transform -translate-y-1/2 text-2xl sm:text-3xl cursor-pointer z-10">
+    <i class="fas fa-chevron-right"></i>
+  </div> -->
+
+</section>
+
+
+
+
+<!-- About Section -->
+    <section id="about_icaem" class="py-12 px-6 md:px-16 bg-white">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        <!-- LEFT CONTENT -->
+        <div>
+            <h2 class="text-3xl font-bold mb-6">ABOUT ICAEM 2026</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-4 text-justify">
+ <span class="font-semibold">ICAEM 2026 </span>is an annual International conference covering research in <span>Advances in Engineering and Medical Sciences</span> . <span> International Conference on Advances in Engineering and Medical Sciences (ICAEM) will be held in International School of Technology and Sciences for Women Rajamahendravaram, Andhra Pradesh, India on 17th - 18th April, 2026</span>.  The conference seeks submissions from Practicing Engineers and Technologists, Scientists from R & D Institutions, Faculty members of Engineering colleges, Research Scholars and Students presenting novel research on all theoretical and practical aspects of data. Papers describing the application of Engineering and Medical Sciences, the implementation of systems, and lessons learned are also encouraged. Papers describing new methods or technologies, advanced prototypes, systems, tools and techniques and general survey papers indicating future directions are also encouraged.            </p><span class="font-semibold"></span>
+
+            <p class="text-gray-700 leading-relaxed text">
+                ICAEM 2026 conference Collaboration with 
+                <span class="font-semibold">Samarkand State University, Uzbekistan, and University of Technology and Applied Sciences, Ibri, Sultanate of Oman</span>.
+            </p>
+        </div>
+
+        <!-- RIGHT NOTE CONTENT -->
+        <div class="bg-green-50 border-l-4 border-green-700 p-6">
+            <h3 class="text-red-600 font-bold text-xl mb-2">Note -</h3>
+
+            <p class="text-green-800 font-semibold leading-relaxed text-justify">
+                As a publication purpose, we do “PUBLICATION PROCESS IMMEDIATELY” *
+                (ICAEM 2026 WILL START THE PUBLICATION PROCESS IMMEDIATELY AFTER THE
+                PAPER SUBMISSION & REGISTRATION) for the authors who have registered
+                already and for those who register now.
+                <br><br>
+                *(Applicable only for: <span class="font-bold">
+                     Scopus Journal, Scopus Book Chapter, Web of Science, SCI, ESCIE, UGC, Annexure 1 & 2 (Based on author willingness)
+                </span>)
+            </p>
+        </div>
+
+    </div>
+</section>
+    <!-- End of About Section -->
+
+    <!--paper submission-->
+<section class="py-12 px-6 md:px-16 bg-white">
+    <h2 class="text-3xl font-bold text-gray-900 mb-4">PAPER SUBMISSION</h2>
+
+    <p class="text-gray-700 leading-relaxed mb-4 text-justify">
+        Prospective authors are kindly invited to submit full text papers including results, tables,
+        figures and references. Full text papers (.pdf, .doc) will be accepted by 
+       <a href="mailto:icaemconference@gmail.com"
+     class="font-semibold bg-yellow-200 text-gray-900 px-2 py-1 rounded-md
+            hover:bg-yellow-300 transition">
+     icaemconference@gmail.com
+  </a>.
+    </p>
+
+    <p class="text-gray-700 leading-relaxed mb-6 text-justify">
+        All submitted articles should report original, previously unpublished research results,
+        experimental or theoretical. Articles submitted to the Conference should meet these
+        criteria and must not be under consideration for publication elsewhere.
+    </p>
+
+    <a href="papersubmission.html" class="text-pink-600 font-semibold hover:underline hover:underline-offset-4">
+        Read more →
+    </a>
+</section>
+    <!-- End of paper submission-->
+
+    <!-- About Section -->
+<section class="py-12 px-6 md:px-16 bg-gray-50">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8">IMPORTANT DATES</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="bg-white shadow-md rounded-xl p-6 border-t-4 border-pink-600 
+                    transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-pink-700">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Paper Submission Deadline</h3>
+            <p class="text-gray-700 text-base">15th April, 2026</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white shadow-md rounded-xl p-6 border-t-4 border-pink-600
+                    transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-pink-700">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Paper Status</h3>
+            <p class="text-gray-700 text-base">Within 24 Hours from submission</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white shadow-md rounded-xl p-6 border-t-4 border-pink-600
+                    transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-pink-700">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Conference Date</h3>
+            <p class="text-gray-700 text-base">17th - 18th April, 2026</p>
+        </div>
+
+    </div>
+</section>
+
+
+    
+ <!-- <section class="py-12 px-6 md:px-16 bg-white">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10"> -->
+
+        <!-- LEFT CONTENT -->
+        <!-- <div>
+            <h2 class="text-3xl font-bold mb-6">ABOUT ICAEM 2026</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-4">
+ <span class="font-semibold">ICAEM 2026 </span>is an annual International conference covering research in <span>Advances in Engineering and Medical Sciences</span> . <span> International Conference on Advances in Engineering and Medical Sciences (ICAEM) will be held in International School of Technology and Sciences for Women Rajamahendravaram, Andhra Pradesh, India on 17th - 18th April, 2026</span>.  The conference seeks submissions from Practicing Engineers and Technologists, Scientists from R & D Institutions, Faculty members of Engineering colleges, Research Scholars and Students presenting novel research on all theoretical and practical aspects of data. Papers describing the application of Engineering and Medical Sciences, the implementation of systems, and lessons learned are also encouraged. Papers describing new methods or technologies, advanced prototypes, systems, tools and techniques and general survey papers indicating future directions are also encouraged.            </p><span class="font-semibold"></span>
+
+            <p class="text-gray-700 leading-relaxed">
+                ICAEM 2026 conference Collaboration with 
+                <span class="font-semibold">Samarkand State University, Uzbekistan, and University of Technology and Applied Sciences, Ibri, Sultanate of Oman</span>.
+            </p>
+        </div>
+</section> -->
+
+    <!-- Event Section -->
+ <section class="w-full pt-28 md:pt-32 pb-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+    <!-- LEFT CONTENT -->
+    <div>
+      <h2 class="text-4xl font-bold text-gray-900 leading-tight">
+        ICAEM <br> Startup Event
+      </h2>
+
+      <p class="text-pink-600 mt-4 text-lg font-semibold">
+        Rajamahendravaram, Andhra Pradesh,India <br>
+        April 17, 2026 - April 18, 2026
+      </p>
+
+      <button type="button" class="openModal mt-8 bg-pink-600 text-white rounded-full px-10 py-3 font-semibold shadow-lg hover:bg-pink-700 transition">
+        Register Now
+      </button>
+    </div>
+
+    <!-- Modal Background -->
+<!-- Modal -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+  <div class="bg-white rounded-lg w-full max-w-md p-6 relative shadow-lg">
+    
+    <!-- Close Button -->
+    <button id="closeModal" class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 text-xl font-bold">&times;</button>
+    
+    <!-- Modal Header -->
+    <h2 class="text-2xl font-bold text-center text-pink-700 mb-2">Conference Registration</h2>
+    <p class="text-center text-gray-600 mb-6">Fill in your details to register for the conference.</p>
+    
+    <!-- Alert inside modal -->
+    <div id="modalAlert" class="hidden mb-4 text-center px-4 py-2 rounded text-white font-semibold"></div>
+
+    <!-- Form -->
+    <form id="registrationForm" action="submit.php" method="POST" enctype="multipart/form-data" class="space-y-4">
+      <input type="text" name="fullname" id="fullname" placeholder="Full Name" class="w-full border border-gray-300 rounded px-4 py-2">
+      <input type="email" name="email" id="email" placeholder="Email" class="w-full border border-gray-300 rounded px-4 py-2">
+      <!-- <input type="email" name="altEmail" id="altEmail" placeholder="Alternate Email" class="w-full border border-gray-300 rounded px-4 py-2"> -->
+      <input type="text" name="mobile" id="mobile" placeholder="Mobile Number" class="w-full border border-gray-300 rounded px-4 py-2">
+      <input type="text" name="institution" id="institution" placeholder="Institution / Organization" class="w-full border border-gray-300 rounded px-4 py-2">
+      <input type="text" name="country" id="country" placeholder="Country" class="w-full border border-gray-300 rounded px-4 py-2">
+      <select name="category" id="category" class="w-full border border-gray-300 rounded px-4 py-2">
+        <option value="">-- Select Category --</option>
+        <option>UG/PG Student</option>
+        <option>Research Scholar</option>
+        <option>Faculty/Professor</option>
+        <option>Industry Participant</option>
+        <option>Visitor</option>
+      </select>
+      <select name="presentation" id="presentation" class="w-full border border-gray-300 rounded px-4 py-2">
+        <option value="">-- Select Presentation Category --</option>
+        <option>Online</option>
+        <option>Offline</option>
+       </select>
+      <div>
+        <label class="block mb-1 text-gray-700">Upload File</label>
+        <input type="file" name="fileUpload" id="fileUpload" class="w-full">
+      </div>
+      <button type="submit" class="w-full bg-pink-600 text-white py-3 rounded-lg">
+        Submit Registration
+      </button>
+    </form>
+  </div>
+    <!-- Full-page spinner overlay -->
+<div id="spinnerOverlay" class="spinner-overlay" style="display: none;">
+  <div class="spinner"></div>
+</div>
+
+</div>
+
+  <!-- RIGHT COUNTDOWN -->
+<div class="flex flex-wrap gap-4 justify-center md:justify-start">
+
+  <div class="bg-white shadow-md p-6 rounded-md text-center w-[45%] sm:w-32">
+    <p id="days" class="text-pink-600 text-4xl font-bold">0</p>
+    <p class="text-gray-600 mt-2 text-sm">DAYS</p>
+  </div>
+
+  <div class="bg-white shadow-md p-6 rounded-md text-center w-[45%] sm:w-32">
+    <p id="hours" class="text-pink-600 text-4xl font-bold">00</p>
+    <p class="text-gray-600 mt-2 text-sm">HOURS</p>
+  </div>
+
+  <div class="bg-white shadow-md p-6 rounded-md text-center w-[45%] sm:w-32">
+    <p id="minutes" class="text-pink-600 text-4xl font-bold">00</p>
+    <p class="text-gray-600 mt-2 text-sm">MINUTES</p>
+  </div>
+
+  <div class="bg-white shadow-md p-6 rounded-md text-center w-[45%] sm:w-32">
+    <p id="seconds" class="text-pink-600 text-4xl font-bold">00</p>
+    <p class="text-gray-600 mt-2 text-sm">SECONDS</p>
+  </div>
+
+</div>
+
+
+  </div>
+ 
+
+</section>
+    <!-- End of Event Section -->
+    <!-- Info Section -->
+
+    <section class="relative bg-cover bg-center bg-no-repeat py-20" 
+         style="background-image: url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200&q=80');">
+
+    <!-- Dark Overlay -->
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6 text-white">
+        
+        <!-- TOP ICON ROW -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+
+    <!-- Location -->
+    <div class="flex flex-col items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" 
+             class="h-12 w-12 text-pink-500 mb-4" 
+             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 11c1.656 0 3-1.567 3-3.5S13.656 4 12 4s-3 1.567-3 3.5S10.344 11 12 11z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 22s8-4.5 8-12A8 8 0 1 0 4 10c0 7.5 8 12 8 12z" />
+        </svg>
+        <h4 class="font-semibold tracking-wide">LOCATION</h4>
+        <p class="mt-2 text-gray-300">Rajamahendravaram, Andhra Pradesh,India</p>
+    </div>
+
+    <!-- Date & Time -->
+    <div class="flex flex-col items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" 
+             class="h-12 w-12 text-pink-500 mb-4" 
+             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 7v6m4-6v6m4-6v6M3 5h18M5 3h2m2 0h2m2 0h2m2 0h2" />
+        </svg>
+        <h4 class="font-semibold tracking-wide">DATE</h4>
+        <p class="mt-2 text-gray-300">17th-18 April, 2026</p>
+    </div>
+
+    <!-- Speakers -->
+    <div class="flex flex-col items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" 
+             class="h-12 w-12 text-pink-500 mb-4" 
+             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 14l6.16-3.422A12.083 12.083 0 0 1 21 18.077V21l-9-5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 14l-6.16-3.422A12.083 12.083 0 0 0 3 18.077V21l9-5z" />
+        </svg>
+        <h4 class="font-semibold tracking-wide">SPEAKERS</h4>
+        <p class="mt-2 text-gray-300">9 Tech Icons and Professionals</p>
+    </div>
+
+
+
+</div>
+
+
+        <!-- MAIN TITLE -->
+        <h2 class="text-4xl md:text-5xl font-bold text-center mt-16">
+            Get fresh insights into the world of Tech and Startups
+        </h2>
+
+        <!-- DESCRIPTION -->
+        <!-- <p class="text-center text-gray-200 mt-6 text-lg leading-relaxed max-w-5xl mx-auto">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor.
+            Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes Lorem ipsum 
+            dolor sit amet, consectetur adipiscing elit.
+        </p> -->
+
+    </div>
+</section>
+    <!-- End of Info Section -->
+<!-- <section class="py-16">
+    <div class="max-w-6xl mx-auto px-6"> -->
+
+      <!-- Header -->
+      <!-- <div class="text-center mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold">Schedule</h2>
+        <p class="max-w-2xl mx-auto text-gray-500 mt-3">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor.
+        </p>
+      </div> -->
+
+      <!-- Tabs -->
+      <!-- <div id="tabs" class="grid grid-cols-4 mb-6 rounded-t-lg overflow-hidden card-shadow bg-white">
+        <button data-day="day1" class="day-button bg-pink-600 text-white py-6 text-center font-semibold">
+          25 JAN<br><span class="text-xs font-normal">DAY 01</span>
+        </button>
+        <button data-day="day2" class="day-button bg-white text-gray-600 py-6 text-center font-semibold">
+          26 JAN<br><span class="text-xs font-normal">DAY 02</span>
+        </button>
+        <button data-day="day3" class="day-button bg-white text-gray-600 py-6 text-center font-semibold">
+          27 JAN<br><span class="text-xs font-normal">DAY 03</span>
+        </button>
+        <button data-day="day4" class="day-button bg-white text-gray-600 py-6 text-center font-semibold">
+          28 JAN<br><span class="text-xs font-normal">DAY 04</span>
+        </button>
+      </div> -->
+
+      <!-- Schedule card -->
+      <!-- <div class="bg-white rounded-lg card-shadow overflow-hidden p-8"> -->
+
+        <!-- Each day content container (only one visible at a time) -->
+        <!-- DAY 1 -->
+        <!-- <div id="day1" class="day-content">
+          <div class="grid grid-cols-12 gap-6 items-start"> -->
+
+            <!-- LEFT: timeline column -->
+            <!-- <div class="col-span-12 lg:col-span-3 flex">
+              <div class="w-full flex items-start"> -->
+                <!-- left labels -->
+                <!-- <div class="w-1/2 pr-4 hidden md:block">
+                  <div class="text-sm bg-gray-100 inline-block px-4 py-2 rounded">Time</div>
+                  <div class="space-y-8 mt-6">
+                    <div class="mt-6 inline-block bg-gray-100 px-4 py-2 rounded text-sm">8am - 12 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">12pm - 1 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">1pm - 1.30 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">2pm - 3 pm</div>
+                  </div>
+                </div> -->
+
+                <!-- vertical line + dots -->
+                <!-- <div class="w-1/2 flex justify-center">
+                  <div class="relative flex items-start">
+                    <div class="timeline-line h-full"></div> -->
+
+                    <!-- Dots positioned with spacing to match each time -->
+                    <!-- <div class="absolute -left-3 top-14 dot bg-red-500"></div>
+                    <div class="absolute -left-3 top-40 dot bg-sky-500"></div>
+                    <div class="absolute -left-3 top-64 dot bg-amber-700"></div>
+                    <div class="absolute -left-3 top-96 dot bg-indigo-600"></div> -->
+                    <!-- faint bottom dot -->
+                    <!-- <div class="absolute -left-3 top-[420px] dot bg-gray-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+
+            <!-- CENTER: session boxes (stacked) -->
+            <!-- <div class="col-span-12 lg:col-span-5 space-y-8"> -->
+              <!-- Session top -->
+              <!-- <div class="relative bg-gray-100 p-8 rounded shadow-sm">
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                  <div class="speaker-badge bg-rose-500 text-white flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4" />
+                    </svg>
+                    <span class="px-1">Stephen Curry</span>
+                  </div>
+                </div>
+
+                <h4 class="text-xl font-bold text-center mt-4">Main Topic</h4>
+                <p class="text-center text-gray-600 mt-4 max-w-xl mx-auto leading-relaxed">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa.
+                </p>
+              </div> -->
+
+              <!-- Session bottom -->
+              <!-- <div class="relative bg-gray-100 p-8 rounded shadow-sm">
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                  <div class="speaker-badge bg-sky-500 text-white flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4" />
+                    </svg>
+                    <span class="px-1">Jeson Holde</span>
+                  </div>
+                </div>
+
+                <h4 class="text-xl font-bold text-center mt-4">Main Topic</h4>
+                <p class="text-center text-gray-600 mt-4 max-w-xl mx-auto leading-relaxed">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa.
+                </p>
+              </div>
+            </div> -->
+
+            <!-- COFFEE BREAK vertical bar -->
+            <!-- <div class="hidden lg:flex col-span-12 lg:col-span-1 items-center justify-center">
+              <div class="bg-[#5b3f38] text-white py-6 px-2 rounded-sm coffee-bar text-sm">
+                COFFEE<br>BREAK
+              </div>
+            </div> -->
+
+            <!-- RIGHT: large session box -->
+            <!-- <div class="col-span-12 lg:col-span-3">
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm h-full">
+                <div class="absolute -top-5 right-6">
+                  <div class="speaker-badge bg-indigo-600 text-white flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4" />
+                    </svg>
+                    <span class="px-1">Jone Doe</span>
+                  </div>
+                </div> -->
+
+                <!-- <h4 class="text-xl font-bold text-center mt-4">Main Topic</h4>
+                <p class="text-center text-gray-600 mt-4 leading-relaxed">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa.
+                </p>
+
+                <p class="text-center text-gray-600 mt-6 leading-relaxed">
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa.
+                </p>
+
+              </div>
+            </div>
+
+          </div>
+        </div> -->
+
+        <!-- DAY 2 -->
+        <!-- <div id="day2" class="day-content hidden">
+          <div class="grid grid-cols-12 gap-6 items-start"> -->
+
+            <!-- LEFT timeline -->
+            <!-- <div class="col-span-12 lg:col-span-3 flex">
+              <div class="w-full flex items-start">
+                <div class="w-1/2 pr-4 hidden md:block">
+                  <div class="text-sm bg-gray-100 inline-block px-4 py-2 rounded">Time</div>
+                  <div class="space-y-8 mt-6">
+                    <div class="mt-6 inline-block bg-gray-100 px-4 py-2 rounded text-sm">9am - 12 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">12pm - 1 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">1pm - 2 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">3pm - 4 pm</div>
+                  </div>
+                </div>
+
+                <div class="w-1/2 flex justify-center">
+                  <div class="relative flex items-start">
+                    <div class="timeline-line h-full"></div>
+                    <div class="absolute -left-3 top-16 dot bg-rose-500"></div>
+                    <div class="absolute -left-3 top-44 dot bg-sky-500"></div>
+                    <div class="absolute -left-3 top-72 dot bg-amber-700"></div>
+                    <div class="absolute -left-3 top-104 dot bg-indigo-600"></div>
+                    <div class="absolute -left-3 top-[420px] dot bg-gray-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+
+            <!-- CENTER -->
+            <!-- <div class="col-span-12 lg:col-span-5 space-y-8">
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm">
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                  <div class="speaker-badge bg-rose-500 text-white flex items-center gap-2">
+                    <span class="px-1">Alice B</span>
+                  </div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Design Thinking</h4>
+                <p class="text-center text-gray-600 mt-4">Workshop on ideation and prototyping.</p>
+              </div>
+
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm">
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                  <div class="speaker-badge bg-sky-500 text-white flex items-center gap-2">
+                    <span class="px-1">Ben Carter</span>
+                  </div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Growth Hacking</h4>
+                <p class="text-center text-gray-600 mt-4">Strategies to grow fast with low budget.</p>
+              </div>
+            </div> -->
+
+            <!-- COFFEE BAR -->
+            <!-- <div class="hidden lg:flex col-span-12 lg:col-span-1 items-center justify-center">
+              <div class="bg-[#5b3f38] text-white py-6 px-2 rounded-sm coffee-bar text-sm">
+                COFFEE<br>BREAK
+              </div>
+            </div> -->
+
+            <!-- RIGHT -->
+            <!-- <div class="col-span-12 lg:col-span-3">
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm h-full">
+                <div class="absolute -top-5 right-6">
+                  <div class="speaker-badge bg-indigo-600 text-white flex items-center gap-2">
+                    <span class="px-1">Carla</span>
+                  </div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Startup Panel</h4>
+                <p class="text-center text-gray-600 mt-4">
+                  Panel discussion with founders and investors.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- DAY 3 -->
+        <!-- <div id="day3" class="day-content hidden">
+          <div class="grid grid-cols-12 gap-6 items-start">
+
+            <div class="col-span-12 lg:col-span-3 flex">
+              <div class="w-full flex items-start">
+                <div class="w-1/2 pr-4 hidden md:block">
+                  <div class="text-sm bg-gray-100 inline-block px-4 py-2 rounded">Time</div>
+                  <div class="space-y-8 mt-6">
+                    <div class="mt-6 inline-block bg-gray-100 px-4 py-2 rounded text-sm">10am - 1 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">1pm - 2 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">2pm - 3 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">4pm - 5 pm</div>
+                  </div>
+                </div>
+
+                <div class="w-1/2 flex justify-center">
+                  <div class="relative flex items-start">
+                    <div class="timeline-line h-full"></div>
+                    <div class="absolute -left-3 top-12 dot bg-rose-500"></div>
+                    <div class="absolute -left-3 top-44 dot bg-sky-500"></div>
+                    <div class="absolute -left-3 top-76 dot bg-amber-700"></div>
+                    <div class="absolute -left-3 top-108 dot bg-indigo-600"></div>
+                    <div class="absolute -left-3 top-[420px] dot bg-gray-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-5 space-y-8">
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm">
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                  <div class="speaker-badge bg-rose-500 text-white flex items-center gap-2"><span class="px-1">D. Smith</span></div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Machine Learning 101</h4>
+                <p class="text-center text-gray-600 mt-4">Intro to ML concepts and pipelines.</p>
+              </div>
+
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm">
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                  <div class="speaker-badge bg-sky-500 text-white flex items-center gap-2"><span class="px-1">Eve L</span></div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Data Visualization</h4>
+                <p class="text-center text-gray-600 mt-4">Hands on with charts and dashboards.</p>
+              </div>
+            </div>
+
+            <div class="hidden lg:flex col-span-12 lg:col-span-1 items-center justify-center">
+              <div class="bg-[#5b3f38] text-white py-6 px-2 rounded-sm coffee-bar text-sm">COFFEE<br>BREAK</div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-3">
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm h-full">
+                <div class="absolute -top-5 right-6">
+                  <div class="speaker-badge bg-indigo-600 text-white flex items-center gap-2"><span class="px-1">Frank</span></div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Product Showcase</h4>
+                <p class="text-center text-gray-600 mt-4">Top startups demo their products.</p>
+              </div>
+            </div>
+
+          </div>
+        </div> -->
+
+        <!-- DAY 4 -->
+        <!-- <div id="day4" class="day-content hidden">
+          <div class="grid grid-cols-12 gap-6 items-start">
+
+            <div class="col-span-12 lg:col-span-3 flex">
+              <div class="w-full flex items-start">
+                <div class="w-1/2 pr-4 hidden md:block">
+                  <div class="text-sm bg-gray-100 inline-block px-4 py-2 rounded">Time</div>
+                  <div class="space-y-8 mt-6">
+                    <div class="mt-6 inline-block bg-gray-100 px-4 py-2 rounded text-sm">9am - 11 am</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">11am - 12 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">1pm - 3 pm</div>
+                    <div class="inline-block bg-gray-100 px-4 py-2 rounded text-sm">3pm - 4 pm</div>
+                  </div>
+                </div>
+
+                <div class="w-1/2 flex justify-center">
+                  <div class="relative flex items-start">
+                    <div class="timeline-line h-full"></div>
+                    <div class="absolute -left-3 top-16 dot bg-rose-500"></div>
+                    <div class="absolute -left-3 top-44 dot bg-sky-500"></div>
+                    <div class="absolute -left-3 top-76 dot bg-amber-700"></div>
+                    <div class="absolute -left-3 top-104 dot bg-indigo-600"></div>
+                    <div class="absolute -left-3 top-[420px] dot bg-gray-200"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-5 space-y-8">
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm">
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                  <div class="speaker-badge bg-rose-500 text-white flex items-center gap-2"><span class="px-1">Gina</span></div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Funding Roundtables</h4>
+                <p class="text-center text-gray-600 mt-4">Founders speak with investors.</p>
+              </div>
+
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm">
+                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                  <div class="speaker-badge bg-sky-500 text-white flex items-center gap-2"><span class="px-1">Henry</span></div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Closing Workshop</h4>
+                <p class="text-center text-gray-600 mt-4">Wrap-up and next steps.</p>
+              </div>
+            </div>
+
+            <div class="hidden lg:flex col-span-12 lg:col-span-1 items-center justify-center">
+              <div class="bg-[#5b3f38] text-white py-6 px-2 rounded-sm coffee-bar text-sm">COFFEE<br>BREAK</div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-3">
+              <div class="relative bg-gray-100 p-8 rounded shadow-sm h-full">
+                <div class="absolute -top-5 right-6">
+                  <div class="speaker-badge bg-indigo-600 text-white flex items-center gap-2"><span class="px-1">Iris</span></div>
+                </div>
+                <h4 class="text-xl font-bold text-center mt-4">Final Keynote</h4>
+                <p class="text-center text-gray-600 mt-4">Lessons from a serial entrepreneur.</p>
+              </div>
+            </div>
+
+          </div>
+        </div> -->
+
+      <!-- </div> schedule card end -->
+<!-- 
+    </div>
+  </section> -->
+    <!-- Speakers Section -->
+
+  <section id="speakers" class="py-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+        <!-- Header -->
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Speakers and Program Committee</h2>
+        <!-- <p class="text-gray-500 mb-12">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. 
+            Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes.
+        </p> -->
+
+        <!-- Speakers Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Speaker Card -->
+
+            <div class="bg-white rounded-xl p-2 shadow hover:shadow-lg transition">
+                <img src="images/Antony.png" alt="Jon Doe" class="w-full aspect-square object-cover rounded-md">
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold">
+                      <a href="https://scholar.google.com/citations?user=HH9G_DcAAAAJ&hl=en" 
+                        target="_blank" 
+                        class="text-blue-600 hover:underline">
+                        Dr.Antony V.Samrot
+                      </a>
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-3">Director (Research, Innovation and Postgraduate Studies)</p>
+                    <p class="text-gray-400 text-sm mb-4">MAHSA University</p>
+                    <p class="text-gray-400 text-sm mb-4">Malaysia.</p>
+                </div>
+            </div>
+
+            <!-- Repeat Speaker Cards -->
+            <div class="bg-white rounded-xl p-2 shadow hover:shadow-lg transition">
+                <img src="images/Faisal.png" alt="Jon Doe" class="w-full aspect-square object-cover rounded-md">
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold">
+                      <a href="https://scholar.google.com/citations?user=ZHalEz8AAAAJ&hl=en" 
+                        target="_blank" 
+                        class="text-blue-600 hover:underline">
+                        Faisal Almarzouqi 
+                      </a>
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-3">Assistant Professor</p>
+                    <p class="text-gray-400 text-sm mb-4">University of Technology and Applied Sciences (UTAS)</p>
+                    <p class="text-gray-400 text-sm mb-4"> Oman.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-2 shadow hover:shadow-lg transition">
+                <img src="images/Vaithyasubramanian.png" alt="Jon Doe" class="w-full aspect-square object-cover rounded-md">
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold">
+                      <a href="https://www.researchgate.net/profile/Subramanian-Vaithyasubramanian" 
+                        target="_blank" 
+                        class="text-blue-600 hover:underline">
+                        Dr. Vaithyasubramanian.S  
+                      </a>
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-3"> Assistant Professor</p>
+                    <p class="text-gray-400 text-sm mb-4">Dwaraka Doss Goverdhan Doss Vaishnav College</p>
+                    <p class="text-gray-400 text-sm mb-4">Chennai, Tamil Nadu.</p>
+                </div>
+            </div>
+                        
+            
+            <div class="bg-white rounded-xl p-2 shadow hover:shadow-lg transition">
+                <img src="images/Somashekhar.png" alt="Jon Doe" class="w-full aspect-square object-cover rounded-md">
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold">
+                      <a href="linkedin.com/in/dr-somashekhar-g-c-43b9b52a6" 
+                        target="_blank" 
+                        class="text-blue-600 hover:underline">
+                        Dr Somashekhar G C  
+                      </a>
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-3"> Professor & Head</p>
+                    <p class="text-gray-400 text-sm mb-4">Akshaya Institute of Technology</p>
+                    <p class="text-gray-400 text-sm mb-4">Tumkuru, Karnataka.</p>
+                </div>
+            </div>
+                        
+            <div class="bg-white rounded-xl p-2 shadow hover:shadow-lg transition">
+                <img src="images/Dhanalaxmi.jpg" alt="Jon Doe" class="w-full aspect-square object-cover rounded-md">
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold">
+                      <a href="https://scholar.google.com/citations?user=dmi6nV8AAAAJ&hl=en" 
+                        target="_blank" 
+                        class="text-blue-600 hover:underline">
+                        Dr B Dhanalaxmi  
+                      </a>
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-3"> Associate Professor & HoD</p>
+                    <p class="text-gray-400 text-sm mb-4">Geethanjali College of Engineering and Technology</p>
+                    <p class="text-gray-400 text-sm mb-4">Hyderabad, Telangana.</p>
+                </div>
+            </div>
+                        
+            <div class="bg-white rounded-xl p-2 shadow hover:shadow-lg transition">
+                <img src="images/Balamurugan.png" alt="Jon Doe" class="w-full aspect-square object-cover rounded-md">
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold">
+                      <a href="https://www.srmist.edu.in/faculty/mr-g-balamurugan/" 
+                        target="_blank" 
+                        class="text-blue-600 hover:underline">
+                        Dr. G. Balamurugum  
+                      </a>
+                    </h3>
+                    <p class="text-gray-500 text-sm mb-3">Faculty of Engineering & Technology</p>
+                    <p class="text-gray-400 text-sm mb-4">Department of Computing Technologies</p>
+                    <p class="text-gray-400 text-sm mb-4"> Kattankulathur - Chennai.</p>
+                    <div class="flex space-x-2 justify-center">
+                </div>
+            </div>
+        </div>
+
+        <!-- Show More Button -->
+        <div class="mt-12">
+            <button class="bg-pink-600 text-white px-6 py-3 rounded-full hover:bg-pink-700 transition">
+                SHOW MORE
+            </button>
+        </div>
+    </div>
+</section>
+    <!-- End of Speakers Section -->
+
+    <!--Call for papers-->
+    <section id="callforpapers" class="max-w-6xl mx-auto px-6 py-12">
+  <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Call for Papers</h2>
+  <p class="text-gray-700 text-center mb-12">Topics for submission include, but are not limited to:</p>
+
+  <div class="grid md:grid-cols-3 gap-8">
+
+    <!-- Engineering & Technology -->
+    <div class="bg-white shadow-lg rounded-xl p-6 hover:shadow-2xl transition">
+      <h3 class="font-bold text-lg text-pink-700 mb-4 text-center">Engineering & Technology</h3>
+      <ul class="list-disc list-inside text-gray-700 space-y-1">
+        
+        <li>Computer Engineering</li>
+        <li>Electrical and Electronics Engineering</li>
+        <li>Electronics and Communication Engineering</li>
+        <li>Architectural Engineering</li>
+        <li>Agricultural Engineering</li>
+        <li>Aerospace Engineering</li>
+        <li>Acoustical Engineering</li>
+        <li>Automobile Engineering</li>
+        <li>Biomechanics</li>
+        <li>Biomedical Engineering</li>
+        <li>Biological Engineering</li>
+        <li>Biotechnology</li>
+        <li>Chemical Engineering</li>
+        <li>Civil Engineering</li>
+        <li>Control Engineering</li>
+        <li>Environmental Engineering</li>
+        <li>Industrial Engineering</li>
+        <li>Instrumentation</li>
+        <li>Mechanical Engineering</li>
+        <li>Mechatronics</li>
+        <li>Materials Engineering</li>
+        <li>Nuclear Engineering</li>
+        <li>Nano Engineering</li>
+        <li>Petroleum Engineering</li>
+        <li>Software Engineering</li>
+        <li>Systems Engineering</li>
+        <li>Sports Engineering</li>
+        <li>Wind Engineering</li>
+      </ul>
+    </div>
+
+    <!-- Management -->
+    <div class="bg-white shadow-lg rounded-xl p-6 hover:shadow-2xl transition">
+      <h3 class="font-bold text-lg text-pink-700 mb-4 text-center">Management</h3>
+      <ul class="list-disc list-inside text-gray-700 space-y-1">
+        <li>Business Risk</li>
+        <li>Marketing</li>
+        <li>Human Resource</li>
+        <li>Operational Research</li>
+        <li>International Business</li>
+        <li>Trends in Advertisement</li>
+      </ul>
+    </div>
+
+    <!-- Medical & Science -->
+    <div class="bg-white shadow-lg rounded-xl p-6 hover:shadow-2xl transition">
+      <h3 class="font-bold text-lg text-pink-700 mb-4 text-center">Medical & Science</h3>
+      <ul class="list-disc list-inside text-gray-700 space-y-1">
+        <li>Oral Medicine & Radiology</li>
+        <li>Oral Pathology</li>
+        <li>Oral and Maxillofacial Surgery</li>
+        <li>Prosthodontics</li>
+        <li>Endodontics</li>
+        <li>Periodontics</li>
+        <li>Pedodontics</li>
+        <li>Community Medicine</li>
+        <li>Biochemistry</li>
+        <li>Biological Sciences</li>
+        <li>Medicine</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+<!--End of Call for papers-->
+
+<!--submit article-->
+<section class="relative bg-cover bg-center bg-no-repeat py-20" style="background-color:#d6639c;">
+  <!-- Dark Overlay -->
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <!-- Content -->
+  <div class="relative max-w-6xl mx-auto text-center px-6">
+    
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+      HOW TO SUBMIT YOUR ARTICLE ?
+    </h2>
+
+    <p class="text-white text-lg leading-relaxed ">
+      Prospective authors are kindly invited to submit full text papers including 
+      results, tables, figures and references. Full text papers (.pdf, .doc) will 
+      be accepted by Email – <strong>icaemconference@gmail.com</strong>. 
+      All submitted articles should report original, previously unpublished 
+      research results, experimental or theoretical. Articles submitted to the 
+      Conference should meet these criteria and must not be under consideration 
+      for publication elsewhere.
+      <!-- <a href="#" class="text-blue-300 underline">Read more</a> -->
+    </p>
+  <button class="openModal bg-pink-500 text-white mt-7 px-6 py-3 sm:px-8 sm:py-4 rounded-lg inline-block hover:bg-pink-600 transition">
+  Register Now
+</button>
+  </div>
+</section>
+
+<!-- JOURNAL DETAILS -->
+ <section id="journal" class="bg-gray-50 py-12">
+   <div class="py-12 px-6 md:px-16 bg-white">
+
+    <h2 class="text-3xl font-bold mt-10 mb-4">JOURNAL LIST</h2>
+
+    <p class="mb-2">
+        <a class="text-pink-600 underline" href="files/journal.pdf">Click here (pdf format)</a>  
+        <span>To view list of journals</span>
+    </p>
+
+    <p class="mb-6">
+        <a class="text-pink-600 underline" href="files/j.doc">Click here (doc format)</a>  
+        <span>To view list of journals</span>
+    </p>
+
+        </div>
+
+</section>
+
+<section id="previous_journal" class="bg-gray-50 py-12">
+  <div class="py-12 px-6 md:px-16 bg-white">
+
+    <!-- Section Header -->
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">PREVIOUS YEAR PUBLICATION</h2>
+
+    <!-- Links -->
+    <div class="space-y-3 text-gray-700">
+      <p>
+        <a href="files/ICAEM 2026 - Previous year journal published link v1.pdf" class="text-pink-600 hover:underline font-medium">Click here (pdf format)</a>
+        <span>To view list of papers published in 2025</span>
+      </p>
+      <p>
+        <a href="files/ICAEM 2026 - Previous year journal published link v1.docx" class="text-pink-600 hover:underline font-medium">Click here (doc format)</a>
+        <span>To view list of papers published in 2025</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+<!--Faq-->
+ <section id="faq" class="py-12 px-6 md:px-16 bg-white">
+<!-- <section class="max-w-4xl mx-auto px-6 py-12"> -->
+ <h2 class="text-3xl font-bold mb-8 text-center">EVENT FAQS</h2>
+
+
+  <div class="w-3/4 mx-auto">
+
+    <!-- FAQ Item -->
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <button class="faq-btn w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100">
+        <span>1. Will all papers be published in International Journal?</span>
+        <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div class="faq-content hidden px-6 py-4 bg-gray-50 text-gray-700 text-justify">
+        <p>Yes, All registered papers will be published in International Journals like Scopus Journal,Scopus Book Chapter,Scopus indexed, ANNA university Annexure 1, SCIE Journal, Web of science (Author can choose the journal of their wish) with additional fee is charged</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <button class="faq-btn w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100">
+        <span>2. In case we cannot make our presence (absent) in the conference?</span>
+        <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div class="faq-content hidden px-6 py-4 bg-gray-50 text-gray-700">
+        <p>Yes,Absense is acceptable.They can mention the same in the registration form . In such case the conference certificate and proceedings will be sent to respective by E-mail</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <button class="faq-btn w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100">
+        <span>3. Who are eligible for Video presentation?</span>
+        <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div class="faq-content hidden px-6 py-4 bg-gray-50 text-gray-700">
+        <p>Authors in Abroad are eligible and authors in india having special permission(refer registration form which was send during paper acceptance ) from ICAEM 2026 team.</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <button class="faq-btn w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100">
+        <span>4. How to register the conference?</span>
+        <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div class="faq-content hidden px-6 py-4 bg-gray-50 text-gray-700">
+        <p>Register your conference paper through the register link and via E-Mail:icaemconference@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <button class="faq-btn w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100">
+        <span>5. What should the participants bring?</span>
+        <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div class="faq-content hidden px-6 py-4 bg-gray-50 text-gray-700">
+        <p>Participants should bring a copy of their college ID card and presentation in a pen drive(preferable) or CD .</p>
+      </div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <button class="faq-btn w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-gray-800 hover:bg-gray-100">
+        <span>6. What will be the presentation timing?</span>
+        <svg class="faq-icon w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div class="faq-content hidden px-6 py-4 bg-gray-50 text-gray-700">
+        <p>Twelve minutes for each presentation and 5 minutes for question session.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!--End of Faq-->
+
+  <section id="contact" class="max-w-6xl mx-auto px-6 py-12">
+  <div class="flex flex-col md:flex-row gap-8 items-start">
+    
+    <!-- Contact Info -->
+    <div class="md:w-1/2">
+      <h2 class="text-3xl font-bold mb-6">CONTACT US</h2>
+      <p class="mb-2"><strong>Event Location</strong></p>
+       <a href="https://ists.ac.in/" target="_blank" class="text-blue-600 hover:underline">
+    ISTS Women's Engineering College
+  </a><br>
+      NH-16, Eastgonagudem,<br>
+      Rajanagaram, Rajamahendravaram,<br>
+      Andhra Pradesh 533294, India</p>
+      <p class="mt-2">Phone: <a href="tel:+917397466539" class="text-pink-600">+91 73974 66539</a></p>
+      <p>Email: <a href="mailto:icaemconference@gmail.com" class="text-pink-600">icaemconference@gmail.com</a></p>
+    </div>
+
+
+    
+
+    <!-- Google Map -->
+    <div class="md:w-1/2">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.2450653363255!2d81.81310177436078!3d17.06613917804121!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a395d7f3d1f62b3%3A0x29c0dc5ed53bdf50!2sInternational%20School%20of%20Technology%20and%20Sciences!5e0!3m2!1sen!2sin!4v1701352970865!5m2!1sen!2sin" 
+        width="100%" 
+        height="300" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+  <!-- Scrollable content -->
+>
+
+  <!-- Scroll Up Icon -->
+  <button id="scrollUpBtn"
+          class="fixed bottom-6 right-6 bg-pink-600 p-4 rounded-full shadow-lg hover:scale-110 transform transition hidden">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+    <!-- Footer Section -->
+    <!-- <footer class="bg-gray-900 text-pink-600 py-8 mt-16">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <p>&copy; 2026 All rights reserved . <a href="https://devspectra.in/">DevSpectra</a></p>
+  </div>
+</footer> -->
+<footer class="bg-gray-900 text-pink-600 py-8 mt-16 relative z-50">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+      <p>&copy; 2026 All Rights Reserved . 
+         <a href="https://devspectra.in/" target="_blank" class="text-blue-600 underline">DevSpectra</a>
+      </p>
+  </div>
+</footer>
+
+  
+
+<!-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> -->
+<script src="js/scripts.js" defer></script>
+<script>
+  
+   window.addEventListener("load", function () {
+      window.scrollTo(0, 0);
+    });
+    window.history.scrollRestoration = "manual";
+
+</script>
+</body>
+</html>

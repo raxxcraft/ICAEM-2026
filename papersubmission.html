@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICAEM 2026 - Submission & Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+   <style>
+    /* --------------- MARQUEE ANIMATION ---------------- */
+@keyframes marqueeContinuous {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;      /* 🔑 THIS FIXES CLIPPING */
+  width: max-content;
+  animation: marqueeContinuous 18s linear infinite;
+  white-space: nowrap;
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  margin-right: 4rem;
+  color: white;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.6;         /* 🔑 IMPORTANT for emoji & text */
+}
+
+
+/* Mobile */
+@media (max-width: 640px) {
+  .marquee-item {
+    font-size: 0.75rem;
+    margin-right: 2rem;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .marquee-item {
+    font-size: 0.875rem;
+    margin-right: 3rem;
+  }
+}
+   </style>
+ 
+
+</head>
+
+<body class="bg-white text-gray-800">
+
+<!-- HEADER -->
+<header class="w-full shadow bg-[#e8005a] sticky top-0 z-50">    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        
+        <!-- Logo -->
+        <div>
+            <img src="images/logo.png" class="w-14 h-14 object-contain" alt="ICAEM Logo">
+        </div>
+
+        <!-- Conference Name -->
+        <h1 class="text-lg md:text-2xl font-bold text-center flex-1">
+            ICAEM 2026
+        </h1>
+
+        <!-- Home Link -->
+        <a class="text-blue-600 font-semibold hover:underline" href="index.html">Home</a>
+
+    </div>
+</header>
+<div class="bg-blue-600 sticky top-20 z-40 min-h-[3.5rem] px-4 flex items-center">
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span class="marquee-item">
+        🔔 All Registered papers of ICAEM 2026 will be published in
+        Scopus Journal • Scopus Book Chapter • Web of Science • SCI • ESCIE • UGC •
+        Annexure 1 & 2 (Based on author willingness)
+      </span>
+
+      <span class="marquee-item">
+        🔔 All Registered papers of ICAEM 2026 will be published in
+        Scopus Journal • Scopus Book Chapter • Web of Science • SCI • ESCIE • UGC •
+        Annexure 1 & 2 (Based on author willingness)
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<!-- MAIN CONTENT -->
+<section class="max-w-6xl mx-auto px-6 py-12">
+
+    <!-- PAGE TITLE -->
+    <h2 class="text-3xl font-bold mb-6">PAPER SUBMISSION AND REGISTRATION</h2>
+
+    <p class="mb-6 leading-relaxed text-justify">
+        Prospective authors are invited to submit full text papers including results, tables, figures and references.  
+        Full text papers (.pdf, .doc) will be accepted by  
+        <span class="font-semibold text-pink-600">icaemconference@gmail.com</span>.  
+        All submitted papers should report original, previously unpublished research results—experimental or theoretical.
+    </p>
+       <button type="button" class="openModal mt-4 bg-pink-600 text-white rounded-full px-10 py-3 font-semibold shadow-lg hover:bg-pink-700 transition">
+  Register Now
+</button>
+
+ <!-- Modal Background -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+  <!-- Modal Content -->
+  <div class="bg-white rounded-lg w-full max-w-md p-6 relative shadow-lg">
+    
+    <!-- Close Button -->
+    <button id="closeModal" class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 text-xl font-bold">&times;</button>
+    
+    <!-- Modal Header -->
+    <h2 class="text-2xl font-bold text-center text-pink-700 mb-2">Conference Registration</h2>
+    <p class="text-center text-gray-600 mb-6">Fill in your details to register for the conference.</p>
+    
+    <!-- Form -->
+<form id="registrationForm" action="submit.php" method="POST" enctype="multipart/form-data" class="space-y-4">
+      <input type="text" name="fullname" id="fullname" placeholder="Full Name" class="w-full border border-gray-300 rounded px-4 py-2">
+      <input type="email" name="email" id="email" placeholder="Email" class="w-full border border-gray-300 rounded px-4 py-2">
+      <input type="text" name="mobile" id="mobile" placeholder="Mobile Number" class="w-full border border-gray-300 rounded px-4 py-2">
+      <input type="text" name="institution" id="institution" placeholder="Institution / Organization" class="w-full border border-gray-300 rounded px-4 py-2">
+      <input type="text" name="country" id="country" placeholder="Country" class="w-full border border-gray-300 rounded px-4 py-2">
+      <select name="category" id="category" class="w-full border border-gray-300 rounded px-4 py-2">
+        <option value="">-- Select Category --</option>
+        <option>UG/PG Student</option>
+        <option>Research Scholar</option>
+        <option>Faculty/Professor</option>
+        <option>Industry Participant</option>
+        <option>Visitor</option>
+      </select>
+      <select name="presentation" id="presentation" class="w-full border border-gray-300 rounded px-4 py-2">
+        <option value="">-- Select Presentation Category --</option>
+        <option>Online</option>
+        <option>Offline</option>
+       </select>
+      <div>
+        <label class="block mb-1 text-gray-700">Upload File</label>
+        <input type="file" name="fileUpload" id="fileUpload" class="w-full">
+      </div>
+      <button type="submit" class="w-full bg-pink-600 text-white py-3 rounded-lg">
+        Submit Registration
+      </button>
+    </form>
+
+  </div>
+</div>
+
+
+
+
+  <h2 class="text-2xl font-bold mt-10 mb-4">TEMPLATE</h2>
+
+<p class="mb-4">
+  Please follow the template to format your paper
+</p>
+
+<div class="flex flex-wrap gap-4">
+  <a
+    href="files/IEEE_Template_4.pdf"
+    class="bg-pink-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-pink-700 transition"
+  >
+    IEEE Format
+  </a>
+<span class="self-center font-semibold text-gray-600">OR</span>
+  <a
+    href="files/springer.docm"
+    class="bg-pink-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-pink-700 transition"
+  >
+    IJSIET Format
+  </a>
+</div>
+
+
+    <!-- SUBMISSION METHODS -->
+    <h2 class="text-2xl font-bold mt-10 mb-4">SUBMISSION METHODS</h2>
+
+    <p class="leading-relaxed mb-4 text-justify">
+        1) Proceedings of ICAEM 2026 will be published with ISBN.  
+        All papers selected for presentation will be published in  
+        <span class="font-semibold bg-yellow-100 px-1">
+            Scopus Journal, Scopus Book Chapter,  Web of Science,  SCI, ESCIE,  UGC,  Annexure 1 & 2 Based on author willingness
+        </span>  
+        with additional fee.
+    </p>
+
+   <p class="leading-relaxed mb-4">
+    2) Full text papers (.pdf and .doc) will be accepted by Email:  
+    <a href="mailto:icaemconference@gmail.com" class="font-semibold text-pink-600">
+       <span class="font-semibold bg-yellow-100 px-1"> icaemconference@gmail.com</span>
+    </a>
+</p>
+
+
+    <p class="text-sm text-gray-700 mb-6">
+        *The conference secretary will contact you within 3 working days with paper ID and feedback.
+    </p>
+
+    <!-- POLICY -->
+    <h2 class="text-2xl font-bold mt-10 mb-4 text-justify">POLICY ON DUAL SUBMISSION</h2>
+
+    <p class="leading-relaxed mb-6 text-justify">
+        Submissions identical or substantially similar to versions previously published, accepted, or submitted  
+        elsewhere are inappropriate for ICAEM 2026 and violate dual submission policy.
+    </p>
+
+    <!-- FEE -->
+    <h2 class="text-2xl font-bold mt-10 mb-4">FEE</h2>
+
+    <div class="overflow-x-auto border rounded-lg mb-6">
+        <table class="w-full border-collapse text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="border p-3">Category</th>
+                    <th class="border p-3">National Participants</th>
+                    <th class="border p-3">International Participants</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td class="border p-3">
+                        <span class="font-bold">Category 1:</span> UG/PG student / Faculty / Research Scholar /  
+                        Industry Participant (Only for Online Presentation)
+                    </td>
+                    <td class="border p-3">Rs. 1800</td>
+                    <td class="border p-3">USD 35</td>
+                </tr>
+
+                <tr>
+                    <td class="border p-3">
+                        <span class="font-bold">Category 2:</span> Group of 2 to 7 members (Online Presentation)
+                    </td>
+                    <td class="border p-3">Rs. 2400</td>
+                    <td class="border p-3">USD 35</td>
+                </tr>
+
+                <tr>
+                    <td class="border p-3">
+                        <span class="font-bold">Category 3:</span> UG/PG Student / Faculty / Research Scholar / Industry Participant
+                        <br>Participant willing to attend the conference at the venue
+                    </td>
+                    <td class="border p-3">Rs. 2200</td>
+                    <td class="border p-3">USD 35</td>
+                </tr>
+
+                <tr>
+                    <td class="border p-3">
+                        <span class="font-bold">Category 4:</span> UG/PG Students / Faculties / Research Scholars / Industry Participants
+                        <br>Participants willing to attend the conference at the venue
+                    </td>
+                    <td class="border p-3">Rs. 2950</td>
+                    <td class="border p-3">USD 60</td>
+                </tr>
+
+                <tr>
+                    <td class="border p-3">
+                        <span class="font-bold">Category 5:</span> Visitors
+                    </td>
+                    <td class="border p-3">Rs. 1000</td>
+                    <td class="border p-3">USD 30</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+ <!-- ALERT BOX -->
+
+    <div id="alertBox" class="hidden fixed top-5 right-5 bg-black text-white px-6 py-3 rounded-lg shadow-lg z-50"></div>
+
+
+    <!-- REGISTRATION -->
+    <h2 class="text-2xl font-bold mb-4">REGISTRATION INSTRUCTIONS</h2>
+    <p class="leading-relaxed">
+        For authors: The registration procedure can be found in the acceptance letter.
+    </p>
+</section>
+<script src="js/paperscript.js"> </script>
+
+
+</body>
+</html>
